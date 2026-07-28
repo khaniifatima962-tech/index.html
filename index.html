@@ -1,0 +1,568 @@
+
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatima Noor | Radiology Undergraduate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0a1e2b;
+    --navy-card:#0f2c3f;
+    --navy-border:#1c4258;
+    --teal-glow:#5fd8c9;
+    --gold:#cfa53c;
+    --text-main:#eaf2f2;
+    --text-soft:#93aab3;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--navy-deep);
+    color:var(--text-main);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--teal-glow);
+    display:block;
+    margin-bottom:0.6rem;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.1rem 6%;
+    background:rgba(10,30,43,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--navy-border);
+    z-index:100;
+  }
+
+  .logo{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:1rem;
+    letter-spacing:0.12em;
+    color:var(--text-main);
+  }
+  .logo span{color:var(--teal-glow);}
+
+  .nav-links{
+    display:flex;
+    gap:2.2rem;
+    list-style:none;
+  }
+  .nav-links a{
+    color:var(--text-soft);
+    text-decoration:none;
+    font-size:0.88rem;
+    letter-spacing:0.03em;
+    transition:color 0.25s ease;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--teal-glow);}
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:-6px;left:0;
+    width:0%;
+    height:1px;
+    background:var(--teal-glow);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0 6%;
+    position:relative;
+    border-bottom:1px solid var(--navy-border);
+  }
+
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:0;left:-100%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(100deg, transparent, rgba(95,216,201,0.09), transparent);
+    animation:scan 2.6s ease-out 1;
+  }
+
+  @keyframes scan{
+    0%{left:-60%;}
+    100%{left:120%;}
+  }
+
+  .hero-tag{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--teal-glow);
+    font-size:0.8rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    margin-bottom:1.2rem;
+  }
+
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,4.6rem);
+    color:var(--text-main);
+    line-height:1.05;
+    max-width:900px;
+  }
+
+  .hero h1 em{
+    font-style:italic;
+    color:var(--teal-glow);
+  }
+
+  .hero p{
+    max-width:560px;
+    color:var(--text-soft);
+    font-size:1.05rem;
+    margin-top:1.5rem;
+  }
+
+  .hero-meta{
+    display:flex;
+    gap:2.5rem;
+    margin-top:3rem;
+    flex-wrap:wrap;
+  }
+
+  .hero-meta div{
+    border-left:2px solid var(--teal-glow);
+    padding-left:0.9rem;
+  }
+
+  .hero-meta .num{
+    font-family:'Fraunces',serif;
+    font-size:1.6rem;
+    color:var(--text-main);
+  }
+
+  .hero-meta .label{
+    font-size:0.78rem;
+    color:var(--text-soft);
+    letter-spacing:0.05em;
+  }
+
+  /* ===== SECTION WRAPPER ===== */
+  section{
+    padding:6.5rem 6%;
+    border-bottom:1px solid var(--navy-border);
+  }
+
+  .section-head{
+    margin-bottom:3rem;
+  }
+
+  .section-head h2{
+    font-size:clamp(1.9rem,3.5vw,2.6rem);
+    color:var(--text-main);
+  }
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:3.5rem;
+    align-items:start;
+  }
+
+  .about-grid p{
+    color:var(--text-soft);
+    font-size:1.02rem;
+    margin-bottom:1.1rem;
+  }
+
+  .vitals-card{
+    background:var(--navy-card);
+    border:1px solid var(--navy-border);
+    border-radius:6px;
+    padding:1.8rem;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .vitals-card::before{
+    content:'FILE / 001';
+    position:absolute;
+    top:0.8rem;right:1rem;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    color:var(--navy-border);
+    letter-spacing:0.1em;
+  }
+
+  .vitals-row{
+    display:flex;
+    justify-content:space-between;
+    padding:0.8rem 0;
+    border-bottom:1px dashed var(--navy-border);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+  }
+  .vitals-row:last-child{border-bottom:none;}
+  .vitals-row span:first-child{color:var(--text-soft);}
+  .vitals-row span:last-child{color:var(--teal-glow);}
+
+  /* ===== EDUCATION TIMELINE ===== */
+  .timeline{
+    position:relative;
+    padding-left:2.2rem;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:6px;top:6px;bottom:6px;
+    width:1px;
+    background:var(--navy-border);
+  }
+
+  .timeline-item{
+    position:relative;
+    margin-bottom:2.6rem;
+    padding-left:1.5rem;
+  }
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-2.2rem;
+    top:5px;
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--navy-deep);
+    border:2px solid var(--teal-glow);
+  }
+
+  .timeline-item .date{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--gold);
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+  }
+
+  .timeline-item h3{
+    color:var(--text-main);
+    font-size:1.25rem;
+    margin:0.3rem 0;
+  }
+
+  .timeline-item p{
+    color:var(--text-soft);
+    font-size:0.95rem;
+  }
+
+  /* ===== CERTIFICATIONS ===== */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1.6rem;
+  }
+
+  .cert-card{
+    background:var(--navy-card);
+    border:1px solid var(--navy-border);
+    border-radius:6px;
+    padding:1.8rem;
+    transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .cert-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--teal-glow);
+  }
+
+  .cert-card .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;
+    color:var(--gold);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+
+  .cert-card h3{
+    color:var(--text-main);
+    font-size:1.2rem;
+    margin:0.6rem 0 0.5rem;
+  }
+
+  .cert-card p{
+    color:var(--text-soft);
+    font-size:0.92rem;
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:2.2rem 3rem;
+  }
+
+  .skill{
+    margin-bottom:0.4rem;
+  }
+
+  .skill-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.9rem;
+    margin-bottom:0.5rem;
+    color:var(--text-soft);
+  }
+
+  .skill-top span:last-child{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--teal-glow);
+    font-size:0.8rem;
+  }
+
+  .bar-track{
+    width:100%;
+    height:6px;
+    background:var(--navy-border);
+    border-radius:3px;
+    overflow:hidden;
+  }
+
+  .bar-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--teal-glow),var(--gold));
+    border-radius:3px;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:1.6rem;
+  }
+
+  .contact-wrap p{
+    color:var(--text-soft);
+    max-width:520px;
+  }
+
+  .contact-links{
+    display:flex;
+    gap:1.2rem;
+    flex-wrap:wrap;
+  }
+
+  .contact-links a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    color:var(--text-main);
+    border:1px solid var(--navy-border);
+    padding:0.7rem 1.3rem;
+    border-radius:4px;
+    text-decoration:none;
+    transition:all 0.25s ease;
+  }
+
+  .contact-links a:hover{
+    border-color:var(--teal-glow);
+    color:var(--teal-glow);
+  }
+
+  footer{
+    text-align:center;
+    padding:2rem 6%;
+    color:var(--text-soft);
+    font-size:0.8rem;
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    section{padding:4.5rem 6%;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">FATIMA<span>.NOOR</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <span class="hero-tag">Radiology Undergraduate</span>
+  <h1>Fatima Noor — training to read<br><em>"What the eye can't see"</em></h1>
+  <p>An undergraduate Radiology student focused on diagnostic imaging, patient care, while also building skills in web development and digital tools - combining medical precision with technology to create impactful solutions.Building a foundation across academic study, hands-on internship experience, and practical skill training in both healthcare and technology.</p>
+
+  <div class="hero-meta">
+    <div>
+      <div class="num">A+ GRADE</div>
+      <div class="label">HSSC score</div>
+    </div>
+    <div>
+      <div class="num">3+</div>
+      <div class="label">Certifications</div>
+    </div>
+    <div>
+      <div class="num">6 Mo.</div>
+      <div class="label">X-Ray Internship</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <span class="eyebrow">Profile</span>
+    <h2>About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>I'm currently pursuing my undergraduate degree in Radiology, with a genuine interest in diagnostic imaging and how it supports accurate, timely patient care. My academic path has been built on consistency and strong results, and I've paired that with practical, hands-on exposure through an X-Ray internship.</p>
+      <p>Alongside my core studies, I've also developed skills outside the classroom — completing a six-month Office certification and an Early age programming course, both of which have strengthened my discipline, problem solving, logical thinking, and time management. I believe these qualities carry directly into imaging work, where precision and attention to detail matter most.</p>
+      <p>I'm looking forward to growing further in the radiology field, combining technical knowledge with a calm, patient-centered approach.</p>
+    </div>
+    <div class="vitals-card">
+      <div class="vitals-row"><span>Field</span><span>Radiology</span></div>
+      <div class="vitals-row"><span>Level</span><span>Undergraduate</span></div>
+      <div class="vitals-row"><span>Focus</span><span>Diagnostic Imaging</span></div>
+      <div class="vitals-row"><span>Internship</span><span>X-Ray (6 Mo.)</span></div>
+      <div class="vitals-row"><span>Status</span><span>Actively Learning</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <span class="eyebrow">Academic Record</span>
+    <h2>Education</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="date">CURRENT</span>
+      <h3>Undergraduate — Radiology</h3>
+      <p>Currently enrolled, building foundational and clinical knowledge in diagnostic imaging.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="date">COMPLETED</span>
+      <h3>HSSC (Intermediate)</h3>
+      <p>Achieved 993 marks, reflecting strong academic consistency at the intermediate level.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="date">COMPLETED</span>
+      <h3>Matriculation</h3>
+      <p>Completed secondary schooling with a solid academic foundation.</p>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-head">
+    <span class="eyebrow">Hands-on Training</span>
+    <h2>Certifications & Internship</h2>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="tag">Internship</span>
+      <h3>X-Ray Internship</h3>
+      <p>Six-month practical internship focused on diagnostic X-Ray procedures, patient positioning, and imaging workflow.</p>
+    </div>
+    <div class="cert-card">
+      <span class="tag">Certificate</span>
+      <h3>MS Office Certification</h3>
+      <p>Six-month Certification in MS office suite including Word, Excel, Powerpoint, and Access - focused on documentation, data management, presentations, and overall digital office productivity.</p>
+    </div>
+    <div class="cert-card">
+      <span class="tag">Certificate</span>
+      <h3>Early Age Programming Certification</h3>
+      <p>Certification in early age programming, emphasizing creativity, logical reasoning, and computational thinking - skills that enhance innovation and digital problem-solving.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="eyebrow">Capabilities</span>
+    <h2>Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill">
+      <div class="skill-top"><span>Patient Positioning</span><span>85%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:85%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>Radiographic Technique</span><span>80%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:80%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>Attention to Detail</span><span>92%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>Office & Computer Skills</span><span>78%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:78%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>Precision & Fine Motor Skill</span><span>88%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:88%;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>Patient Communication</span><span>82%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:82%;"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <span class="eyebrow">Get in Touch</span>
+    <h2>Contact</h2>
+  </div>
+  <div class="contact-wrap">
+    <p>Open to academic opportunities, internships, and connections within the radiology and healthcare field. Feel free to reach out.</p>
+    <div class="contact-links">
+      <a href="mailto:fatii6683zhw@gmail.com">✉️ fatii6683zhw@gmail.com</a>
+      <a href="tel:+923155613968"> +923155613968</a>
+      <a href="#">location havelian sultanpur</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Fatima Noor — Radiology Undergraduate student bridging healthcare and technology.
+</footer>
+
+</body>
+</html>
